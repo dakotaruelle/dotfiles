@@ -17,11 +17,15 @@ then
     sudo apt update
     sudo apt upgrade -y
     sudo apt autoremove -y
-    {{ end -}}
+    
 
     {{ if not (contains "WSL2" .chezmoi.kernel.osrelease) -}}
     printf "\n\n   ---Updating all snap packages---   \n\n"
     sudo snap refresh
+
+    printf "\n\n   ---Updating all flatpak packages---   \n\n"
+    flatpak update -y
+    {{ end -}}
     {{ end -}}
 
     printf "\n\n   ---Updating all homebrew packages---   \n\n"
@@ -30,6 +34,7 @@ then
 fi
 
 {{ if eq .chezmoi.osRelease.name "Ubuntu" -}}
+printf "\n\n   ---Applying config changes---   \n\n"
 # set power mode to performance
 sudo cpupower frequency-set -g performance
 {{ end -}}
